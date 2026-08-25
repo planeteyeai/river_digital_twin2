@@ -12,6 +12,7 @@ No external dependencies. Python 3.8+.
 SYNTHETIC DEMONSTRATION DATA — not for real-world decisions.
 """
 import argparse
+import os
 import threading
 import webbrowser
 
@@ -19,8 +20,11 @@ from naditwin.server import serve
 
 
 def main():
+    # Use Railway's PORT environment variable if available
+    default_port = int(os.environ.get("PORT", 8080))
+    
     p = argparse.ArgumentParser(description="NadiTwin demo server")
-    p.add_argument("--port", type=int, default=8080)
+    p.add_argument("--port", type=int, default=default_port)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--gauge", type=str, default=None,
                    help="optional CSV of hourly discharge values (plug-in point)")

@@ -39,15 +39,15 @@ RUN chown -R appuser:appuser /app
 # Switch to non-root user
 USER appuser
 
-# Expose the default port
+# Expose port 8080 (Railway will override with PORT env var)
 EXPOSE 8080
 
-# Health check
+# Health check (Railway compatible)
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
-    CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8080/api/rivers')"
+    CMD python -c "import urllib.request, os; urllib.request.urlopen(f'http://localhost:{os.environ.get(\"PORT\", 8080)}/api/rivers')"
 
-# Default command
-CMD ["python", "run.py", "--port", "8080", "--no-browser"]
+# Default command - Railway will use PORT env variable
+CMD ["python", "run.py", "--no-browser"]
 
 # Stage 3: Development tools stage (optional - for data processing)
 FROM dev-stage as dev-tools
